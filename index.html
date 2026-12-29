@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f3">
+  <title>Para Karol, con todo mi amor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff9f6;
+      --rose: #d66b75;
+      --rose-dark: #a94657;
+      --pink: #f5d0d0;
+      --ink: #593c40;
+      --muted: #95777a;
+      --green: #879d75;
+      --shadow: 0 18px 55px rgba(130, 73, 78, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button { font: inherit; }
+
+    .intro {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      padding: 48px 24px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 62%, rgba(245, 208, 208, .48), transparent 38%),
+        linear-gradient(160deg, #fffaf8 0%, #fff0ef 100%);
+    }
+
+    .intro::before, .intro::after {
+      position: absolute;
+      content: "♡";
+      color: rgba(214, 107, 117, .14);
+      font-size: 2rem;
+    }
+
+    .intro::before { top: 16%; left: 15%; }
+    .intro::after { right: 14%; bottom: 17%; }
+
+    .intro-content { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin: 0 0 15px;
+      color: var(--rose);
+      font: 600 .76rem/1.4 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { overflow-wrap: break-word; }
+
+    .intro h1 {
+      margin: 0;
+      color: var(--rose-dark);
+      font-size: clamp(2.6rem, 8vw, 5.7rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+
+    .intro-subtitle {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+    }
+
+    .flower {
+      width: 190px;
+      height: 245px;
+      position: relative;
+      margin: 18px auto 13px;
+    }
+
+    .tulip-art {
+      width: 136px;
+      height: 143px;
+      position: absolute;
+      top: 4px;
+      left: calc(50% - 68px);
+      overflow: visible;
+      transform-origin: 50% 100%;
+    }
+
+    .tulip-petal {
+      fill: transparent;
+      stroke: #b75e70;
+      stroke-dasharray: 270;
+      stroke-dashoffset: 270;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.5px;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+
+    .flower.is-growing .tulip-petal {
+      animation: petal-form 1s ease-out forwards;
+    }
+
+    .flower.is-growing .tulip-petal--left {
+      animation-delay: 1s;
+      --petal-color: #e9a1aa;
+    }
+
+    .flower.is-growing .tulip-petal--right {
+      animation-delay: 1.22s;
+      --petal-color: #d98796;
+    }
+
+    .flower.is-growing .tulip-petal--center {
+      animation-delay: 1.43s;
+      --petal-color: #f0b4b6;
+    }
+
+    .flower.is-growing .tulip-art {
+      animation: tulip-sway 4.5s 2.8s ease-in-out infinite;
+    }
+
+    .flower::after {
+      position: absolute;
+      top: 30px;
+      right: 15px;
+      color: #e4a5a9;
+      content: "✧";
+      font-size: 15px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .flower.is-growing::after {
+      animation: tulip-glint 1.5s 2.55s ease-out both;
+    }
+
+    .stem {
+      width: 4px;
+      height: 0;
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 2px);
+      border-radius: 5px;
+      background: linear-gradient(#879d75, #66865d);
+      transform-origin: bottom;
+    }
+
+    .flower.is-growing .stem {
+      animation: grow-stem 1.2s .15s ease-out forwards;
+    }
+
+    .stem::before, .stem::after {
+      position: absolute;
+      width: 34px;
+      height: 16px;
+      content: "";
+      background: #98ae83;
+      opacity: 0;
+    }
+
+    .flower.is-growing .stem::before, .flower.is-growing .stem::after {
+      animation: leaf-appear .6s 1s ease-out forwards;
+    }
+
+    .stem::before {
+      top: 53px;
+      left: 1px;
+      border-radius: 100% 0 100% 0;
+      transform: rotate(-22deg);
+    }
+
+    .stem::after {
+      top: 83px;
+      right: 2px;
+      border-radius: 0 100% 0 100%;
+      transform: rotate(20deg);
+      animation-delay: 1.15s;
+    }
+
+    .start-button, .open-letter, .replay-tulip, .note-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 49px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--rose);
+      color: white;
+      cursor: pointer;
+      transition: transform .2s, background .2s, box-shadow .2s;
+    }
+
+    .start-button:focus-visible, .open-letter:focus-visible,
+    .replay-tulip:focus-visible, .note-toggle:focus-visible {
+      outline: 3px solid rgba(169, 70, 87, .42);
+      outline-offset: 4px;
+    }
+
+    .start-button {
+      margin-top: 21px;
+      padding: 0 27px;
+      box-shadow: 0 8px 22px rgba(185, 87, 100, .2);
+    }
+
+    .start-button:hover, .open-letter:hover, .replay-tulip:hover, .note-toggle:hover {
+      background: var(--rose-dark);
+      box-shadow: 0 10px 24px rgba(185, 87, 100, .2);
+      transform: translateY(-2px);
+    }
+
+    .replay-tulip {
+      min-height: 38px;
+      margin-top: 12px;
+      padding: 0 16px;
+      border: 1px solid rgba(214, 107, 117, .25);
+      background: rgba(255, 255, 255, .65);
+      color: var(--rose-dark);
+      font: .88rem/1.3 Arial, sans-serif;
+    }
+
+    .section {
+      width: min(1050px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 96px 0;
+    }
+
+    .section-heading { margin-bottom: 35px; text-align: center; }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--rose-dark);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .section-heading p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font: 1rem/1.6 Arial, sans-serif;
+    }
+
+    .memory-section { padding-top: 80px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .photo-card {
+      margin: 0;
+      overflow: hidden;
+      border: 8px solid white;
+      border-radius: 13px;
+      background: white;
+      box-shadow: var(--shadow);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .photo-card:hover {
+      z-index: 1;
+      box-shadow: 0 22px 60px rgba(130, 73, 78, .2);
+      transform: rotate(0) translateY(-7px);
+    }
+
+    .photo-frame {
+      height: 285px;
+      position: relative;
+      overflow: hidden;
+      background: #f3d9d7;
+    }
+
+    .photo-frame img {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity .65s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .photo-frame img.is-current {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-control {
+      width: 37px;
+      height: 37px;
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 50%;
+      background: rgba(255, 249, 246, .88);
+      color: var(--rose-dark);
+      cursor: pointer;
+      font: 1.5rem/1 Georgia, serif;
+      transform: translateY(-50%);
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .slide-control:hover {
+      background: white;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .slide-control:focus-visible {
+      outline: 3px solid rgba(169, 70, 87, .6);
+      outline-offset: 3px;
+    }
+
+    .slide-control--previous { left: 10px; }
+    .slide-control--next { right: 10px; }
+
+    .slide-count {
+      min-width: 46px;
+      position: absolute;
+      bottom: 11px;
+      left: 50%;
+      z-index: 1;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 999px;
+      background: rgba(255, 249, 246, .9);
+      color: var(--rose-dark);
+      font: .7rem/1.2 Arial, sans-serif;
+      letter-spacing: .06em;
+      text-align: center;
+      transform: translateX(-50%);
+    }
+
+    .photo-card figcaption {
+      padding: 13px 8px 9px;
+      color: var(--muted);
+      font-size: .99rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .memory-number {
+      display: block;
+      margin-bottom: 5px;
+      color: #c58a87;
+      font: .66rem/1.3 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .memory-note-wrap {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .note-toggle {
+      min-height: 39px;
+      padding: 0 15px;
+      border: 1px solid rgba(214, 107, 117, .23);
+      background: transparent;
+      color: var(--rose-dark);
+      font: .88rem/1.3 Arial, sans-serif;
+    }
+
+    .note-toggle:hover { color: white; }
+    .note-toggle span + span { margin-left: 8px; }
+
+    .hidden-note {
+      width: min(440px, 100%);
+      margin: 17px auto 0;
+      padding: 16px 21px;
+      border-left: 2px solid #e6a3a6;
+      background: rgba(255, 255, 255, .64);
+      color: #76585b;
+      font-size: 1rem;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .hidden-note[hidden] { display: none; }
+
+    .story-bridge {
+      padding: 4px 20px 46px;
+      color: #8d696d;
+      font-size: clamp(1.05rem, 2.8vw, 1.28rem);
+      font-style: italic;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .story-bridge::before {
+      display: block;
+      width: 1px;
+      height: 34px;
+      margin: 0 auto 15px;
+      background: #e5b3ad;
+      content: "";
+    }
+
+    .letter-section {
+      width: 100%;
+      padding: 84px 20px 96px;
+      background: linear-gradient(180deg, #fff0ef, #fff8f5);
+    }
+
+    .letter-wrap { width: min(680px, 100%); margin: 0 auto; text-align: center; }
+
+    .letter-card {
+      padding: clamp(25px, 6vw, 55px);
+      border: 1px solid rgba(214, 107, 117, .18);
+      border-radius: 8px 28px 8px 28px;
+      background: rgba(255, 255, 255, .83);
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+
+    .letter-card::before {
+      display: block;
+      margin-bottom: 17px;
+      color: #d9878d;
+      content: "❧";
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .letter-card h3 {
+      margin: 0 0 19px;
+      color: var(--rose-dark);
+      font-size: 1.55rem;
+      font-weight: 400;
+    }
+
+    .letter-card p {
+      margin: 0 0 16px;
+      color: #705357;
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+
+    .letter-card .signature {
+      margin: 24px 0 0;
+      color: var(--rose);
+      font-size: 1.45rem;
+      font-style: italic;
+      text-align: right;
+    }
+
+    .letter-card[hidden] { display: none; }
+
+    .open-letter { margin-top: 25px; padding: 0 25px; }
+    .open-letter .button-heart { margin-right: 9px; }
+
+    .cat-section { padding-top: 84px; padding-bottom: 100px; }
+
+    .cats {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: clamp(20px, 9vw, 100px);
+    }
+
+    .cat {
+      width: 185px;
+      text-align: center;
+      animation: cat-bob 3s ease-in-out infinite;
+    }
+
+    .cat:nth-child(2) { animation-delay: -1.5s; }
+    .cat svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .cat p { margin: 12px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+    .closing-note {
+      max-width: 510px;
+      margin: 37px auto 0;
+      color: #8d696d;
+      font-size: 1.02rem;
+      font-style: italic;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    footer {
+      padding: 25px 20px 32px;
+      color: var(--muted);
+      font: .9rem/1.5 Arial, sans-serif;
+      text-align: center;
+    }
+
+    .heart-tree {
+      position: fixed;
+      right: 17px;
+      bottom: 14px;
+      z-index: -1;
+      color: rgba(214, 107, 117, .055);
+      font-size: 2rem;
+      line-height: 1.15;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes grow-stem {
+      from { height: 0; }
+      to { height: 154px; }
+    }
+
+    @keyframes petal-form {
+      0% { fill: transparent; stroke-dashoffset: 270; transform: translateY(9px); }
+      72% { fill: transparent; stroke-dashoffset: 0; }
+      100% { fill: var(--petal-color); stroke-dashoffset: 0; transform: translateY(0); }
+    }
+
+    @keyframes tulip-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes tulip-glint { 0% { opacity: 0; transform: translate(0, 7px) scale(.75); } 35% { opacity: .8; } 100% { opacity: 0; transform: translate(5px, -8px) scale(1); } }
+    @keyframes leaf-appear { to { opacity: 1; } }
+    @keyframes cat-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .has-reveal .reveal {
+      opacity: 0;
+      transform: translateY(13px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .has-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 700px) {
+      .section { padding: 70px 0; }
+      .gallery { grid-template-columns: minmax(0, 1fr); gap: 23px; width: 100%; margin: auto; }
+      .photo-card { min-width: 0; }
+      .photo-frame { height: 300px; }
+      .photo-card:nth-child(2) { --tilt: 1.3deg; }
+      .photo-card:nth-child(3) { --tilt: -1.3deg; }
+      .cat { width: min(40vw, 165px); }
+      .cats { gap: 22px; }
+      .letter-card p { font-size: 1rem; line-height: 1.75; }
+      .story-bridge { padding-bottom: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal, .has-reveal .reveal { opacity: 1; transform: none; }
+    }
+
+    .access-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(245, 208, 208, .72), transparent 28%),
+        linear-gradient(160deg, #fffaf8 0%, #fff0ef 100%);
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+
+    .access-gate.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .access-gate.is-hidden { display: none; }
+
+    .access-gate__heart {
+      position: absolute;
+      color: rgba(214, 107, 117, .24);
+      font-size: clamp(2.5rem, 12vw, 7rem);
+      animation: gate-heart 2.8s ease-in-out infinite alternate;
+    }
+
+    .access-gate__heart--one { top: 12%; left: 12%; }
+    .access-gate__heart--two { right: 10%; bottom: 12%; animation-delay: -1.4s; }
+
+    .access-gate__card {
+      position: relative;
+      width: min(430px, 100%);
+      padding: 34px 28px;
+      border: 1px solid rgba(214, 107, 117, .18);
+      border-radius: 26px;
+      background: rgba(255, 249, 246, .88);
+      box-shadow: 0 24px 70px rgba(130, 73, 78, .18);
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .access-gate__title {
+      margin: 0;
+      color: #a94657;
+      font-size: clamp(2.2rem, 9vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+
+    .access-gate__text {
+      margin: 12px 0 22px;
+      color: #95777a;
+      line-height: 1.6;
+    }
+
+    .access-gate__form { display: grid; gap: 12px; }
+
+    .access-gate__input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #e5c2c5;
+      border-radius: 999px;
+      background: #fff;
+      color: #593c40;
+      font: inherit;
+      text-align: center;
+      outline: none;
+    }
+
+    .access-gate__input:focus {
+      border-color: #d66b75;
+      box-shadow: 0 0 0 3px rgba(214, 107, 117, .14);
+    }
+
+    .access-gate__button {
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #a94657;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .access-gate__error {
+      min-height: 1.3em;
+      margin: 0;
+      color: #a94657;
+      font: 600 .86rem Arial, sans-serif;
+    }
+
+    @keyframes gate-heart {
+      from { transform: scale(.88) rotate(-8deg); opacity: .28; }
+      to { transform: scale(1.12) rotate(8deg); opacity: .48; }
+    }
+  </style>
+</head>
+<body>
+  <section class="access-gate" id="access-gate" aria-labelledby="access-gate-title">
+    <span class="access-gate__heart access-gate__heart--one" aria-hidden="true">&#9825;</span>
+    <span class="access-gate__heart access-gate__heart--two" aria-hidden="true">&#9825;</span>
+    <div class="access-gate__card">
+      <p class="eyebrow">Solo para nosotros</p>
+      <h1 class="access-gate__title" id="access-gate-title">Una pequeña sorpresa</h1>
+      <p class="access-gate__text">Escribe la contraseña para entrar ♡</p>
+      <form class="access-gate__form" id="access-gate-form">
+        <input class="access-gate__input" id="access-gate-password" type="password" autocomplete="off" aria-label="Contraseña" required>
+        <button class="access-gate__button" type="submit">Entrar</button>
+        <p class="access-gate__error" id="access-gate-error" role="alert"></p>
+      </form>
+    </div>
+  </section>
+  <main>
+    <section class="intro" id="inicio" aria-labelledby="main-title">
+      <div class="intro-content">
+        <p class="eyebrow">Un pequeño espacio para nosotros :)</p>
+        <h1 id="main-title">Karol</h1>
+        <p class="intro-subtitle">Un recuerdo hecho con cariño, para ti.</p>
+        <div class="flower is-growing" id="tulip" role="img" aria-label="Un tulipán rosa creciendo poco a poco">
+          <div class="stem"></div>
+          <svg class="tulip-art" viewBox="0 0 150 130" aria-hidden="true">
+            <path class="tulip-petal tulip-petal--left" d="M75 116C51 108 30 92 25 69C21 50 30 32 43 23C57 36 65 54 72 77L87 113Z"/>
+            <path class="tulip-petal tulip-petal--right" d="M77 114C90 84 108 55 130 44C137 72 122 101 93 114L80 118Z"/>
+            <path class="tulip-petal tulip-petal--center" d="M57 113C47 83 52 34 75 10C98 34 103 82 91 114C81 119 67 119 57 113Z"/>
+          </svg>
+        </div>
+        <button class="start-button" type="button" onclick="document.querySelector('#recuerdos').scrollIntoView({behavior: 'smooth'})">
+          Ver nuestros recuerdos <span aria-hidden="true">&nbsp;♡</span>
+        </button>
+        <br>
+        <button class="replay-tulip" id="replay-tulip" type="button">Volver a ver el tulipán</button>
+        <p><a class="replay-tulip" href="2026.html">Abrir nuestra página 2026 ♡</a></p>
+      </div>
+    </section>
+
+    <section class="section memory-section" id="recuerdos" aria-labelledby="memories-title">
+      <header class="section-heading">
+        <p class="eyebrow">Pequeños recuerdos</p>
+        <h2 id="memories-title">Cosas que me gusta compartir contigo</h2>
+        <p>No hace falta que sea un día especial para agradecer que estés aquí.</p>
+      </header>
+      <div class="gallery">
+        <figure class="photo-card reveal" data-carousel style="--tilt: -1.3deg">
+          <div class="photo-frame">
+            <img class="is-current" src="assets/recuerdo-01.jpeg" alt="Una selfie de los dos, ella con un suéter rojo" fetchpriority="high">
+            <img src="assets/recuerdo-02.jpeg" alt="Una foto juntos frente a un edificio" loading="lazy">
+            <img src="assets/recuerdo-03.jpeg" alt="Los dos caminando por un jardín" loading="lazy">
+            <button class="slide-control slide-control--previous" type="button" aria-label="Foto anterior, un recuerdo nuestro">‹</button>
+            <button class="slide-control slide-control--next" type="button" aria-label="Foto siguiente, un recuerdo nuestro">›</button>
+            <span class="slide-count" aria-live="polite">1 / 3</span>
+          </div>
+          <figcaption><span class="memory-number">Un recuerdo</span>Qué bonito poder estar contigo</figcaption>
+        </figure>
+        <figure class="photo-card reveal" data-carousel style="--tilt: 1.2deg">
+          <div class="photo-frame">
+            <img class="is-current" src="assets/recuerdo-04.jpeg" alt="Una foto en blanco y negro, compartiendo un momento juntos">
+            <img src="assets/recuerdo-05.jpeg" alt="Una selfie cercana de los dos" loading="lazy">
+            <button class="slide-control slide-control--previous" type="button" aria-label="Foto anterior, un ratito nuestro">‹</button>
+            <button class="slide-control slide-control--next" type="button" aria-label="Foto siguiente, un ratito nuestro">›</button>
+            <span class="slide-count" aria-live="polite">1 / 2</span>
+          </div>
+          <figcaption><span class="memory-number">Un ratito nuestro</span>Hay momentos que me encanta recordar</figcaption>
+        </figure>
+        <figure class="photo-card reveal" data-carousel style="--tilt: -0.7deg">
+          <div class="photo-frame">
+            <img class="is-current" src="assets/recuerdo-06.jpeg" alt="Una selfie juntos en una calle del centro">
+            <img src="assets/recuerdo-07.jpeg" alt="Un momento juntos, sentados uno frente al otro" loading="lazy">
+            <button class="slide-control slide-control--previous" type="button" aria-label="Foto anterior, lo que sigue">‹</button>
+            <button class="slide-control slide-control--next" type="button" aria-label="Foto siguiente, lo que sigue">›</button>
+            <span class="slide-count" aria-live="polite">1 / 2</span>
+          </div>
+          <figcaption><span class="memory-number">Lo que sigue</span>Ojalá podamos seguir creando lindos momentos</figcaption>
+        </figure>
+      </div>
+      <div class="memory-note-wrap reveal">
+        <button class="note-toggle" id="note-toggle" type="button" aria-expanded="false" aria-controls="hidden-note">
+          <span aria-hidden="true">✦</span><span id="note-label">Hay una notita para ti</span>
+        </button>
+        <p class="hidden-note" id="hidden-note" hidden>Gracias por los aguantarme, por las charlas y por dejarme compartir un pedacito de tu vida. Los valoro de veras muchoo aunque no lo creas</p>
+      </div>
+    </section>
+
+    <p class="story-bridge reveal">Y entre tantos momentos, me quedo con la suerte de poder compartirlos contigo.</p>
+
+    <section class="letter-section" aria-labelledby="letter-heading">
+      <div class="letter-wrap">
+        <header class="section-heading">
+          <p class="eyebrow">Unas palabras con calma</p>
+          <h2 id="letter-heading">Quería decirte esto</h2>
+          <p>Cuando quieras, puedes abrir la carta.</p>
+        </header>
+        <button class="open-letter" id="letter-button" type="button" aria-expanded="false" aria-controls="love-letter">
+          <span class="button-heart" aria-hidden="true">♡</span><span id="letter-label">Leer mi carta</span>
+        </button>
+        <article class="letter-card reveal" id="love-letter" hidden>
+          <h3>Ma Chére:</h3>
+          <p>A veces me pongo a pensar en lo bonito que es tenerte en mi vida, enn todos esos momentos que puede que no parezcan importantes, pero a yo se me quedan guardados. Una conversación, una sonrisa, un día en el que simplemente estamos juntos y todo se siente un poquito más bonito.</p>
+          <p>Me gustaria que sepas que vaoro mucho el tiempo que pasamos juntos :), no quiero acostumbrarme a tenerte cerca y olvidar lo hermoso y especial que estar con  tu, me gusta conocerte cada día un poquito más, descubrir nuevas cosas de ti y seguir pasando ratos juntos.</p>
+          <p>Y otra cosita :(, no siempre voy a saber hacer las cosas de la mejor manera, a veces cometere errores, quizas no sepa demostrarte lo que siento, pero quiero aprender, y quuiero mejorar cada día, no solamente decirte que me importas, sino que puedas verlo en mis acciones.</p>
+          <p>Y hay algo que me emociona mucho, seguir compartiendo tiempo contigo, quiero invitarte a salir, caminar juntos, hablar de cualquier cosa, pasar momentos juntos, de nosortros, si tu gustas y aveces pienso que lo más bonito sería simplemente estar contigo, sin tener que hacer demasiado.</p>
+          <p>Espero que podamos durar mucho, que nos queden muchos recuerdos bonitos, de todo lo que hagamos, ño sé exactamente cómo será el futuro, pero sí sé que me gustaría seguir construyendo algo bonito contigo, con paciencia y amor, cada día intentando ser yo mejor que ayer, me entendiste? bueno yo creo que si<p>
+          <p>Gracias por estar en mi vida, por los momentos que me has regalado y por todo lo que aunque no creas, me has enseñado, muchas cosas, aunque pienses que soy terco pero de veras lo intento</p>
+          <p class="signature">Con mucho cariño Kevin♡</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cat-section" aria-labelledby="cats-title">
+      <header class="section-heading">
+        <p class="eyebrow">Y Unos gatitos bonitos porque sip :)</p>
+        <h2 id="cats-title">Unos gatos que se ven bonitos</h2>
+        <p>Un cierre pequeño para una historia que seguimos escribiendo.</p>
+      </header>
+      <div class="cats">
+        <div class="cat reveal">
+          <svg viewBox="0 0 180 165" role="img" aria-label="Gatito rosado con cara de pocos amigos">
+            <path d="M37 67 31 22l39 25M143 67l6-45-39 25" fill="#efb8b8" stroke="#a95762" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M37 67Q38 39 90 40t53 27v45q0 39-53 39t-53-39z" fill="#f8d8d1" stroke="#a95762" stroke-width="4"/>
+            <path d="m55 84 19 6M125 84l-19 6" stroke="#593c40" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84 101q6 7 12 0l-6-5z" fill="#d66b75"/>
+            <path d="M90 105q-3 10-11 7m11-7q3 10 11 7" fill="none" stroke="#a95762" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="m55 103-24-4m24 13-25 3m95-12 24-4m-24 13 25 3" stroke="#a95762" stroke-width="2" stroke-linecap="round"/>
+            <path d="M40 143q-18 17-17-4" fill="none" stroke="#a95762" stroke-width="5" stroke-linecap="round"/>
+            <path d="M70 56q20-10 40 0" fill="none" stroke="#f4b7b6" stroke-width="7" stroke-linecap="round"/>
+            <path d="m139 39 10-17 6 19" fill="#d66b75"/>
+          </svg>
+          <p>“Gracias por dejarme ocupar un lugar en tu vida.”</p>
+        </div>
+        <div class="cat reveal">
+          <svg viewBox="0 0 180 165" role="img" aria-label="Gatito color crema sonrojado y sonriente">
+            <path d="M37 67 31 22l39 25M143 67l6-45-39 25" fill="#eacb9d" stroke="#9b7955" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M37 67Q38 39 90 40t53 27v45q0 39-53 39t-53-39z" fill="#faedda" stroke="#9b7955" stroke-width="4"/>
+            <path d="M57 87q7 8 14 0m38 0q7 8 14 0" fill="none" stroke="#593c40" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="m84 101q6 7 12 0l-6-5z" fill="#d98b91"/>
+            <path d="M90 105q-3 10-11 7m11-7q3 10 11 7" fill="none" stroke="#9b7955" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="57" cy="102" rx="8" ry="4" fill="#efb4ae" opacity=".8"/>
+            <ellipse cx="123" cy="102" rx="8" ry="4" fill="#efb4ae" opacity=".8"/>
+            <path d="M40 143q-18 17-17-4" fill="none" stroke="#9b7955" stroke-width="5" stroke-linecap="round"/>
+            <path d="m142 41 5-9 5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7z" fill="#e9b86d"/>
+          </svg>
+          <p>“Ojalá nos queden muchas cosas por hacer”</p>
+        </div>
+      </div>
+      <p class="closing-note">Y si algún día volvemos a ver esta página, ojalá sea un lindo recuerdo.</p>
+    </section>
+  </main>
+  <div class="heart-tree" aria-hidden="true">♡<br>♡ ♡<br>♡ ♡ ♡<br>&nbsp;&nbsp;┃</div>
+  <footer>Con cariño, para tu, Ma Chére♡</footer>
+
+  <script>
+    const letterButton = document.querySelector("#letter-button");
+    const loveLetter = document.querySelector("#love-letter");
+    const noteButton = document.querySelector("#note-toggle");
+    const hiddenNote = document.querySelector("#hidden-note");
+    const replayButton = document.querySelector("#replay-tulip");
+    const tulip = document.querySelector("#tulip");
+
+    letterButton.addEventListener("click", () => {
+      const isOpening = loveLetter.hidden;
+      loveLetter.hidden = !isOpening;
+      letterButton.setAttribute("aria-expanded", String(isOpening));
+      letterButton.querySelector(".button-heart").textContent = isOpening ? "♥" : "♡";
+      document.querySelector("#letter-label").textContent = isOpening ? "Cerrar la carta" : "Leer mi carta";
+
+      if (isOpening) {
+        loveLetter.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (revealObserver) revealObserver.observe(loveLetter);
+      }
+    });
+
+    noteButton.addEventListener("click", () => {
+      const isOpening = hiddenNote.hidden;
+      hiddenNote.hidden = !isOpening;
+      noteButton.setAttribute("aria-expanded", String(isOpening));
+      document.querySelector("#note-label").textContent = isOpening ? "Guardar la notita" : "Hay una notita para ti";
+    });
+
+    replayButton.addEventListener("click", () => {
+      tulip.classList.remove("is-growing");
+      void tulip.offsetWidth;
+      tulip.classList.add("is-growing");
+    });
+
+    const carouselMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const slides = Array.from(carousel.querySelectorAll(".photo-frame img"));
+      const counter = carousel.querySelector(".slide-count");
+      let currentSlide = slides.findIndex((slide) => slide.classList.contains("is-current"));
+      let timer;
+
+      const showSlide = (nextIndex) => {
+        currentSlide = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, index) => {
+          slide.classList.toggle("is-current", index === currentSlide);
+        });
+        counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      };
+
+      const stopSlideshow = () => {
+        window.clearInterval(timer);
+        timer = undefined;
+      };
+
+      const startSlideshow = () => {
+        stopSlideshow();
+        if (carouselMotionPreference.matches || document.hidden || carousel.matches(":hover") ||
+          carousel.contains(document.activeElement)) return;
+        timer = window.setInterval(() => showSlide(currentSlide + 1), 4800);
+      };
+
+      carousel.querySelector(".slide-control--previous").addEventListener("click", () => {
+        showSlide(currentSlide - 1);
+        startSlideshow();
+      });
+
+      carousel.querySelector(".slide-control--next").addEventListener("click", () => {
+        showSlide(currentSlide + 1);
+        startSlideshow();
+      });
+
+      carousel.addEventListener("mouseenter", stopSlideshow);
+      carousel.addEventListener("mouseleave", startSlideshow);
+      carousel.addEventListener("focusin", stopSlideshow);
+      carousel.addEventListener("focusout", (event) => {
+        if (!carousel.contains(event.relatedTarget)) startSlideshow();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopSlideshow();
+        else startSlideshow();
+      });
+      carouselMotionPreference.addEventListener("change", startSlideshow);
+      startSlideshow();
+    });
+
+    let revealObserver;
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.body.classList.add("has-reveal");
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+    }
+  </script>
+
+<style>
+  #page-2026-dialog {
+    width: min(96vw, 1100px);
+    height: min(94vh, 900px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+  }
+  #page-2026-dialog::backdrop { background: rgba(20, 12, 18, .72); }
+  #page-2026-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  #close-page-2026 {
+    position: fixed;
+    right: 3.5vw;
+    top: 3.5vh;
+    z-index: 2147483647;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(45, 25, 36, .88);
+    color: white;
+    font: 700 24px/1 sans-serif;
+    cursor: pointer;
+  }
+</style>
+<dialog id="page-2026-dialog" aria-label="Nuestra pagina 2026">
+  <button id="close-page-2026" type="button" aria-label="Cerrar pagina 2026">&times;</button>
+  <iframe id="page-2026-frame" title="Nuestra pagina 2026" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+</dialog>
+<script>
+(() => {
+  const pageLink = document.querySelector('a[href="2026.html"]');
+  const dialog = document.querySelector('#page-2026-dialog');
+  const frame = document.querySelector('#page-2026-frame');
+  const closeButton = document.querySelector('#close-page-2026');
+
+  pageLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    frame.src = '2026.html';
+    dialog.showModal();
+  });
+
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
+</script>
+<script>
+(() => {
+  const gate = document.querySelector('#access-gate');
+  const form = document.querySelector('#access-gate-form');
+  const passwordInput = document.querySelector('#access-gate-password');
+  const error = document.querySelector('#access-gate-error');
+  const storageKey = 'our-private-page-access';
+
+  if (sessionStorage.getItem(storageKey) === 'granted') {
+    gate.classList.add('is-hidden');
+  } else {
+    document.body.style.overflow = 'hidden';
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (passwordInput.value !== 'Mon Cher') {
+      error.textContent = 'Contraseña incorrecta';
+      passwordInput.select();
+      return;
+    }
+
+    sessionStorage.setItem(storageKey, 'granted');
+    error.textContent = '';
+    document.body.style.overflow = '';
+    gate.classList.add('is-leaving');
+    window.setTimeout(() => gate.classList.add('is-hidden'), 700);
+  });
+})();
+</script>

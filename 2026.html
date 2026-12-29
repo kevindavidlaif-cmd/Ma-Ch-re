@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f3">
+  <title>2026, un nuevo capítulo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff9f6;
+      --rose: #d66b75;
+      --rose-dark: #a94657;
+      --ink: #593c40;
+      --muted: #95777a;
+      --green: #879d75;
+      --shadow: 0 18px 55px rgba(130, 73, 78, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(245, 208, 208, .48), transparent 38%),
+        linear-gradient(160deg, #fffaf8 0%, #fff0ef 100%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+
+    main { width: min(760px, 100%); margin: 0 auto; }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--rose);
+      font: 600 .76rem/1.4 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--rose-dark);
+      font-size: clamp(4.5rem, 19vw, 8rem);
+      font-weight: 400;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    .intro-message {
+      margin: 16px 0 27px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 3vw, 1.22rem);
+      line-height: 1.7;
+    }
+
+    .landscape {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      border: 8px solid rgba(255, 255, 255, .85);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      background: #f8dfca;
+    }
+
+    .cloud { animation: cloud-drift 12s ease-in-out infinite alternate; }
+    .cloud--second { animation-delay: -5s; }
+    .sun-ray { transform-origin: 370px 95px; animation: sun-turn 24s linear infinite; }
+    .sparkle { animation: sparkle 2.4s ease-in-out infinite alternate; }
+    .sparkle--second { animation-delay: .8s; }
+    .flower-head { transform-box: fill-box; transform-origin: bottom; animation: flower-sway 3s ease-in-out infinite alternate; }
+
+    .falling-notes {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .falling-note {
+      width: min(170px, 42vw);
+      position: absolute;
+      top: -125px;
+      left: var(--note-left);
+      padding: 12px 13px 15px;
+      border: 1px solid rgba(214, 107, 117, .25);
+      border-radius: 5px 13px 7px 12px;
+      background: rgba(255, 252, 247, .97);
+      box-shadow: 0 9px 24px rgba(130, 73, 78, .15);
+      color: #76585b;
+      font-size: .88rem;
+      line-height: 1.5;
+      text-align: center;
+      animation: note-fall var(--fall-duration) ease-in forwards;
+    }
+
+    .falling-note::before {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--rose);
+      content: "♡";
+      font-size: 1.1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: min(650px, 100%);
+      margin: 23px auto 38px;
+    }
+
+    .picture-card {
+      margin: 0;
+      padding: 11px;
+      border: 1px solid rgba(214, 107, 117, .12);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .68);
+      box-shadow: 0 8px 24px rgba(130, 73, 78, .07);
+    }
+
+    .picture-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .picture-card figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .letter-scene { margin: 0 auto; }
+
+    .envelope-button {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--rose-dark);
+      cursor: pointer;
+      font: .95rem/1.4 Arial, sans-serif;
+    }
+
+    .envelope-button:focus-visible {
+      outline: 3px solid rgba(169, 70, 87, .42);
+      outline-offset: 7px;
+      border-radius: 12px;
+    }
+
+    .envelope {
+      width: min(230px, 66vw);
+      height: 148px;
+      position: relative;
+      display: block;
+      border: 1px solid #e8a9a9;
+      border-radius: 8px;
+      background: #e9a5a6;
+      box-shadow: 0 12px 25px rgba(169, 70, 87, .17);
+      transition: transform .3s ease;
+    }
+
+    .envelope-button:hover .envelope { transform: translateY(-4px) rotate(-1deg); }
+
+    .forest-sprite {
+      width: 108px;
+      height: 104px;
+      position: absolute;
+      bottom: 119px;
+      left: calc(50% - 54px);
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(24px) scale(.72);
+    }
+
+    .sprite-arm {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+    }
+
+    .letter-scene.is-open .forest-sprite {
+      animation: sprite-pop .72s cubic-bezier(.2, .8, .25, 1) .08s both;
+    }
+
+    .letter-scene.is-open .sprite-arm--left {
+      animation: arm-left .55s ease-out .24s both;
+    }
+
+    .letter-scene.is-open .sprite-arm--right {
+      animation: arm-right .55s ease-out .24s both;
+    }
+
+    .envelope::before, .envelope::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      height: 0;
+      border-right: 114px solid transparent;
+      border-bottom: 76px solid #f3c1b9;
+      border-left: 114px solid transparent;
+      content: "";
+    }
+
+    .envelope::after {
+      border-right-width: 0;
+      border-bottom-color: #df9298;
+      border-left-width: 230px;
+    }
+
+    .envelope-paper {
+      width: 82%;
+      height: 116px;
+      position: absolute;
+      bottom: 12px;
+      left: 9%;
+      z-index: 1;
+      display: grid;
+      place-items: start center;
+      padding-top: 20px;
+      border-radius: 5px;
+      background: #fffaf2;
+      color: #d66b75;
+      font-size: 1.4rem;
+      transition: transform .75s cubic-bezier(.2, .75, .25, 1);
+    }
+
+    .envelope-flap {
+      width: 0;
+      height: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 3;
+      border-top: 82px solid #f3c1b9;
+      border-right: 114px solid transparent;
+      border-left: 114px solid transparent;
+      transform-origin: top center;
+      transition: transform .55s ease, z-index .01s .28s;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      z-index: 4;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: #c85d6b;
+      color: white;
+      font-size: 1.1rem;
+      transform: translateX(-50%);
+      transition: opacity .2s ease;
+    }
+
+    .letter-scene.is-open .envelope-flap { z-index: 0; transform: rotateX(180deg); }
+    .letter-scene.is-open .envelope-paper { transform: translateY(-86px); }
+    .letter-scene.is-open .envelope-seal { opacity: 0; }
+    .letter-scene.is-open .envelope { transform: translateY(36px); }
+
+    .letter-card {
+      position: relative;
+      margin: 10px auto 0;
+      padding: clamp(25px, 6vw, 48px);
+      border: 1px solid rgba(214, 107, 117, .2);
+      border-radius: 8px 26px 8px 26px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+
+    .letter-card[hidden] { display: none; }
+    .letter-card.is-arriving { animation: letter-arrive .8s .28s both; }
+
+    .letter-card::before {
+      display: block;
+      margin-bottom: 14px;
+      color: #d9878d;
+      content: "❧";
+      font-size: 1.3rem;
+      text-align: center;
+    }
+
+    .letter-card h2 {
+      margin: 0 0 18px;
+      color: var(--rose-dark);
+      font-size: 1.65rem;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    .letter-card p {
+      color: #705357;
+      font-size: 1.02rem;
+      line-height: 1.85;
+    }
+
+    .letter-card .signature {
+      margin: 25px 0 0;
+      color: var(--rose);
+      font-size: 1.35rem;
+      font-style: italic;
+      text-align: right;
+    }
+
+    .back-link {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 37px;
+      padding: 0 22px;
+      border: 1px solid rgba(214, 107, 117, .28);
+      border-radius: 999px;
+      color: var(--rose-dark);
+      font: .95rem/1.3 Arial, sans-serif;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .back-link:hover { background: rgba(255, 255, 255, .75); transform: translateY(-2px); }
+    .back-link:focus-visible { outline: 3px solid rgba(169, 70, 87, .42); outline-offset: 4px; }
+
+    @keyframes cloud-drift { to { transform: translateX(13px); } }
+    @keyframes sun-turn { to { transform: rotate(360deg); } }
+    @keyframes sparkle { to { opacity: .35; transform: scale(.75); } }
+    @keyframes flower-sway { to { transform: rotate(7deg); } }
+    @keyframes sprite-pop {
+      0% { opacity: 0; transform: translateY(24px) scale(.72); }
+      68% { opacity: 1; transform: translateY(-7px) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes arm-left { to { transform: rotate(-34deg) translateY(-2px); } }
+    @keyframes arm-right { to { transform: rotate(34deg) translateY(-2px); } }
+    @keyframes note-fall {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(var(--note-tilt)); }
+      10% { opacity: .97; }
+      50% { transform: translate3d(18px, 52vh, 0) rotate(calc(var(--note-tilt) + 5deg)); }
+      100% { opacity: 0; transform: translate3d(-11px, 115vh, 0) rotate(calc(var(--note-tilt) - 4deg)); }
+    }
+    @keyframes letter-arrive {
+      from { opacity: 0; transform: translateY(28px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 38px 16px; }
+      .gallery { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 360px; }
+      .picture-card { padding: 10px; }
+      .envelope::before { border-right-width: 32vw; border-left-width: 32vw; }
+      .envelope::after { border-right-width: 0; border-left-width: 66vw; }
+      .envelope-flap { border-right-width: 32vw; border-left-width: 32vw; }
+      .forest-sprite { bottom: 119px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (sessionStorage.getItem('our-private-page-access') !== 'granted') {
+      window.location.replace('index.html');
+    }
+  </script>
+  <div class="falling-notes" id="falling-notes" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="eyebrow">Una nueva página para nosotros</p>
+      <h1>2026</h1>
+      <p class="intro-message">Un capitulo muy bonito con tu ♡ </p>
+    </header>
+
+    <video class="landscape" src="assets/VID_20261120_133851.mp4" controls muted loop playsinline preload="metadata" aria-label="Video que reemplaza el paisaje ilustrado"></video>
+
+    <section class="gallery" aria-label="Fotos para recordar">
+      <figure class="picture-card">
+        <img src="assets/2026-puzzle.jpeg" alt="Foto juntos compartiendo un momento mientras arman un rompecabezas">
+        <figcaption>Fue un dia muy bonito</figcaption>
+      </figure>
+      <figure class="picture-card">
+        <img src="assets/2026-navidad.jpeg" alt="Foto juntos pasando un momento divertido junto al árbol de Navidad">
+        <figcaption>Me milas con asquito :(((</figcaption>
+      </figure>
+    </section>
+
+    <section class="letter-scene" id="letter-scene">
+      <button class="envelope-button" id="letter-button" type="button" aria-expanded="false" aria-controls="love-letter">
+        <span class="envelope" aria-hidden="true">
+          <svg class="forest-sprite" viewBox="0 0 120 115" aria-hidden="true">
+            <path d="M59 34c-2-10 0-17 5-23" fill="none" stroke="#698a62" stroke-width="4" stroke-linecap="round"/>
+            <path d="M61 23C45 23 41 10 54 7c9 0 12 7 7 16z" fill="#91b883" stroke="#698a62" stroke-width="2"/>
+            <path d="M63 20c1-14 15-17 18-7 0 8-7 12-18 7z" fill="#b5cc85" stroke="#698a62" stroke-width="2"/>
+            <g class="sprite-arm sprite-arm--left">
+              <path d="M35 61c-11-3-17-10-20-19" fill="none" stroke="#8db37b" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="14" cy="40" r="6" fill="#f3c1a8"/>
+            </g>
+            <g class="sprite-arm sprite-arm--right">
+              <path d="M85 61c11-3 17-10 20-19" fill="none" stroke="#8db37b" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="106" cy="40" r="6" fill="#f3c1a8"/>
+            </g>
+            <path d="M37 48c0-15 10-24 23-24s23 9 23 24v30c0 17-9 25-23 25S37 95 37 78z" fill="#a8c987" stroke="#698a62" stroke-width="3"/>
+            <path d="M48 53h3m18 0h3" stroke="#4f6548" stroke-width="4" stroke-linecap="round"/>
+            <path d="M55 64q5 6 10 0" fill="none" stroke="#6b7953" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="46" cy="61" r="3" fill="#e99691"/><circle cx="74" cy="61" r="3" fill="#e99691"/>
+            <path d="M44 79q16 8 32 0l-2 12q-14 8-28 0z" fill="#e9a47f"/>
+            <circle cx="50" cy="99" r="5" fill="#f3c1a8"/><circle cx="70" cy="99" r="5" fill="#f3c1a8"/>
+          </svg>
+          <span class="envelope-paper">♡</span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal">♡</span>
+        </span>
+        <span id="letter-label">Toca aquí para abrir tu carta</span>
+      </button>
+      <article class="letter-card" id="love-letter" aria-hidden="true" inert hidden>
+        <h2>Unas palabras para tu</h2>
+        <p>Quiero primero decirte que te amo mucho, pedirte perdón por mis actitudes inmaduras, darte gracias por estos momentos tan especiales y los momentos que esperamos crear en un futuro, aún no termina el año pero quiero decirte que este año con tu presencia me hiciste sentir muy bien en todos esos momentos que PARA mi estaban muya mal. Peldón por enojarte mucho jsjs, te amo mucho y lo digo en serio tienes un lugar muy especial en mi corazón.</p>
+        <p>Espero que el 2027 nos regale muchos momentos bonitos y especiales que aprendamos le uno del otro, te amo mucho amor mio mucho mucho</p>
+        <p class="signature">Con mucho cariño ♡</p>
+      </article>
+    </section>
+
+    <a class="back-link" href="index.html">Volver a nuestros recuerdos</a>
+  </main>
+
+  <script>
+    const letterButton = document.querySelector("#letter-button");
+    const letterScene = document.querySelector("#letter-scene");
+    const loveLetter = document.querySelector("#love-letter");
+    const letterLabel = document.querySelector("#letter-label");
+    const fallingNotes = document.querySelector("#falling-notes");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const noteMessages = [
+      "Me gusta mucho compartir con tu.",
+      "Amol, te amo mucho mucho.",
+      "Sabias que sacas mi lado muy cursi y más amable",
+      "Peldón por ser tan penoso.",
+      "Ya te dije que eres muy hermosa?",
+      "Espero poder crear un bonito camino."
+    ];
+    let remainingNotes = [];
+    let noteTimer;
+
+    const getNextNoteMessage = () => {
+      if (remainingNotes.length === 0) {
+        remainingNotes = [...noteMessages];
+        for (let index = remainingNotes.length - 1; index > 0; index--) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [remainingNotes[index], remainingNotes[randomIndex]] =
+            [remainingNotes[randomIndex], remainingNotes[index]];
+        }
+      }
+      return remainingNotes.pop();
+    };
+
+    const showFallingNote = () => {
+      const note = document.createElement("div");
+      const duration = 9 + Math.random() * 2;
+      const maxLeft = Math.max(0, window.innerWidth - 180);
+      note.className = "falling-note";
+      note.textContent = getNextNoteMessage();
+      note.style.setProperty("--note-left", `${Math.random() * maxLeft}px`);
+      note.style.setProperty("--note-tilt", `${Math.random() * 8 - 4}deg`);
+      note.style.setProperty("--fall-duration", `${duration}s`);
+      fallingNotes.append(note);
+      window.setTimeout(() => note.remove(), duration * 1000);
+    };
+
+    const scheduleFallingNote = (firstNote) => {
+      if (document.hidden || reducedMotion.matches) return;
+      const delay = firstNote ? 5000 : 12000 + Math.random() * 6000;
+      noteTimer = window.setTimeout(() => {
+        showFallingNote();
+        scheduleFallingNote(false);
+      }, delay);
+    };
+
+    const updateFallingNotes = () => {
+      window.clearTimeout(noteTimer);
+      fallingNotes.replaceChildren();
+      if (!document.hidden && !reducedMotion.matches) scheduleFallingNote(true);
+    };
+
+    document.addEventListener("visibilitychange", updateFallingNotes);
+    reducedMotion.addEventListener("change", updateFallingNotes);
+    scheduleFallingNote(true);
+
+    letterButton.addEventListener("click", () => {
+      const isOpening = letterButton.getAttribute("aria-expanded") !== "true";
+      letterButton.setAttribute("aria-expanded", String(isOpening));
+      letterScene.classList.toggle("is-open", isOpening);
+      loveLetter.hidden = !isOpening;
+      loveLetter.setAttribute("aria-hidden", String(!isOpening));
+      loveLetter.inert = !isOpening;
+      loveLetter.classList.toggle("is-arriving", isOpening);
+      letterLabel.textContent = isOpening ? "Cerrar la carta" : "Toca aquí para abrir tu carta";
+
+      if (isOpening) loveLetter.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
